@@ -1,0 +1,16 @@
+{
+  "name": "mcq---platform",
+  "version": "1.0.0",
+  "description": "- Node.js installed - MySQL server running - Database named `test_platform` created",
+  "main": "create-new-database.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.12.2"
+  }
+}

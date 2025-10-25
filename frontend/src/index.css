@@ -1,0 +1,172 @@
+@import './styles/animations.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Blue Design System */
+
+@layer base {
+  :root {
+    /* Modern Blue Color Palette */
+    --deep-blue: 220 100% 40%; /* #0049CD */
+    --sky-blue: 195 100% 59%; /* #32CBFF */
+    --aqua-blue: 181 95% 63%; /* #44F9FA */
+    --white: 0 0% 100%; /* #FFFFFF */
+    --medium-blue: 195 100% 58%; /* #29C4FF */
+    --navy-blue: 225 93% 19%; /* #041B5D */
+    
+    --background: var(--white);
+    --foreground: var(--navy-blue);
+
+    --card: var(--white);
+    --card-foreground: var(--navy-blue);
+
+    --popover: var(--white);
+    --popover-foreground: var(--navy-blue);
+
+    --primary: var(--deep-blue);
+    --primary-foreground: var(--white);
+
+    --secondary: var(--sky-blue);
+    --secondary-foreground: var(--navy-blue);
+
+    --muted: 220 14% 96%;
+    --muted-foreground: var(--navy-blue);
+
+    --accent: var(--medium-blue);
+    --accent-foreground: var(--navy-blue);
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: var(--white);
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: var(--deep-blue);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: var(--white);
+    --sidebar-foreground: var(--navy-blue);
+    --sidebar-primary: var(--deep-blue);
+    --sidebar-primary-foreground: var(--white);
+    --sidebar-accent: var(--sky-blue);
+    --sidebar-accent-foreground: var(--navy-blue);
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: var(--deep-blue);
+  }
+
+  .dark {
+    --background: var(--navy-blue);
+    --foreground: var(--white);
+    --card: var(--navy-blue);
+    --card-foreground: var(--white);
+    --popover: var(--navy-blue);
+    --popover-foreground: var(--white);
+    --primary: var(--sky-blue);
+    --primary-foreground: var(--navy-blue);
+    --secondary: var(--deep-blue);
+    --secondary-foreground: var(--white);
+    --muted: 225 93% 15%;
+    --muted-foreground: var(--sky-blue);
+    --accent: var(--aqua-blue);
+    --accent-foreground: var(--navy-blue);
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: var(--white);
+    --border: 225 93% 15%;
+    --input: 225 93% 15%;
+    --ring: var(--sky-blue);
+    --sidebar-background: var(--navy-blue);
+    --sidebar-foreground: var(--white);
+    --sidebar-primary: var(--sky-blue);
+    --sidebar-primary-foreground: var(--navy-blue);
+    --sidebar-accent: var(--deep-blue);
+    --sidebar-accent-foreground: var(--white);
+    --sidebar-border: 225 93% 15%;
+    --sidebar-ring: var(--sky-blue);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .gradient-bg {
+    @apply bg-gradient-to-br from-white via-[#32CBFF]/10 to-[#44F9FA]/20;
+  }
+  
+  .gradient-card {
+    @apply bg-white/95 backdrop-blur-sm border border-[#32CBFF]/20 shadow-lg;
+  }
+  
+  .gradient-button {
+    @apply bg-gradient-to-r from-[#0049CD] to-[#32CBFF] hover:from-[#041B5D] hover:to-[#0049CD] text-white;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-[#0049CD] to-[#32CBFF] bg-clip-text text-transparent;
+  }
+  
+  .primary-button {
+    @apply bg-[#0049CD] hover:bg-[#041B5D] text-white;
+  }
+  
+  .secondary-button {
+    @apply bg-[#32CBFF] hover:bg-[#29C4FF] text-[#041B5D];
+  }
+  
+  .accent-bg {
+    @apply bg-gradient-to-r from-[#32CBFF]/20 to-[#44F9FA]/20;
+  }
+  
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  /* 3D Carousel Effects */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .carousel-card {
+    transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  
+  .carousel-card:hover {
+    transform: translateY(-10px) !important;
+  }
+  
+  /* Animation delays */
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+  
+  /* Smooth transitions for carousel */
+  .carousel-transition {
+    transition: transform 0.7s ease-in-out, opacity 0.7s ease-in-out, z-index 0.1s ease-in-out;
+  }
+}

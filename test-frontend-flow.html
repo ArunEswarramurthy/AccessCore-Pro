@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test AI Practice Frontend Flow</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .question { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        .options { margin: 10px 0; }
+        .option { margin: 5px 0; padding: 5px; cursor: pointer; }
+        .option:hover { background-color: #f0f0f0; }
+        .selected { background-color: #e3f2fd; }
+        button { padding: 10px 20px; margin: 10px 5px; }
+    </style>
+</head>
+<body>
+    <h1>AI Practice Frontend Flow Test</h1>
+    
+    <button onclick="generateQuestions()">Generate Questions</button>
+    <button onclick="simulateNavigation()">Simulate Navigation to Test</button>
+    <button onclick="clearStorage()">Clear Storage</button>
+    
+    <div id="status"></div>
+    <div id="questions"></div>
+    
+    <script>
+        async function generateQuestions() {
+            const status = document.getElementById('status');
+            status.innerHTML = 'Generating questions...';
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/ai-practice/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        prompt: 'char in java predict output',
+                        questionType: 'mcq',
+                        questionCount: 3,
+                        difficulty: 'medium'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Store like the frontend does
+                    const testData = {
+                        questions: data.questions,
+                        questionType: data.questionType || 'mcq',
+                        prompt: data.prompt || 'char in java predict output',
+                        testDuration: 30,
+                        difficulty: 'medium',
+                        studentName: 'Test Student',
+                        studentId: 'test_123',
+                        timestamp: new Date().toISOString(),
+                        isFallback: data.fallback || false
+                    };
+                    
+                    localStorage.setItem('aiGeneratedQuestions', JSON.stringify(testData));
+                    
+                    status.innerHTML = `
+                        <h3>✅ Questions Generated Successfully</h3>
+                        <p><strong>Source:</strong> ${data.source}</p>
+                        <p><strong>Count:</strong> ${data.questions.length}</p>
+                        <p><strong>Fallback:</strong> ${data.fallback}</p>
+                    `;
+                    
+                    displayQuestions(data.questions);
+                } else {
+                    status.innerHTML = `<h3>❌ Generation Failed</h3><p>${data.error}</p>`;
+                }
+            } catch (error) {
+                status.innerHTML = `<h3>❌ Error</h3><p>${error.message}</p>`;
+            }
+        }
+        
+        function displayQuestions(questions) {
+            const container = document.getElementById('questions');
+            container.innerHTML = '<h3>Generated Questions:</h3>';
+            
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <h4>Question ${index + 1}</h4>
+                    <p><strong>${q.question}</strong></p>
+                    <div class="options">
+                        ${q.options.map((option, i) => `
+                            <div class="option" onclick="selectOption(${index}, '${option.charAt(0)}')">${option}</div>
+                        `).join('')}
+                    </div>
+                    <p><strong>Correct Answer:</strong> ${q.correctAnswer}</p>
+                    <p><strong>Explanation:</strong> ${q.explanation}</p>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+        
+        function selectOption(questionIndex, answer) {
+            console.log(`Selected ${answer} for question ${questionIndex + 1}`);
+        }
+        
+        function simulateNavigation() {
+            const stored = localStorage.getItem('aiGeneratedQuestions');
+            if (stored) {
+                const status = document.getElementById('status');
+                status.innerHTML = `
+                    <h3>📦 Ready for Navigation</h3>
+                    <p>Data is stored in localStorage. You can now navigate to:</p>
+                    <p><a href="http://localhost:8080/ai-practice/mcq-test" target="_blank">MCQ Test Page</a></p>
+                `;
+            } else {
+                alert('No questions generated yet. Generate questions first.');
+            }
+        }
+        
+        function clearStorage() {
+            localStorage.removeItem('aiGeneratedQuestions');
+            document.getElementById('status').innerHTML = '<p>Storage cleared</p>';
+            document.getElementById('questions').innerHTML = '';
+        }
+    </script>
+</body>
+</html>

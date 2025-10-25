@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test AI Practice Flow</title>
+</head>
+<body>
+    <h1>Test AI Practice Data Flow</h1>
+    
+    <button onclick="testGeneration()">Test Question Generation</button>
+    <button onclick="checkLocalStorage()">Check LocalStorage</button>
+    <button onclick="clearStorage()">Clear Storage</button>
+    
+    <div id="output"></div>
+    
+    <script>
+        async function testGeneration() {
+            const output = document.getElementById('output');
+            output.innerHTML = 'Testing...';
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/ai-practice/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        prompt: 'Java basics',
+                        questionType: 'mcq',
+                        questionCount: 2,
+                        difficulty: 'easy'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.questions) {
+                    // Simulate what the frontend does
+                    const testData = {
+                        questions: data.questions,
+                        questionType: data.questionType || 'mcq',
+                        prompt: data.prompt || 'Java basics',
+                        testDuration: 30,
+                        difficulty: 'easy',
+                        studentName: 'Test Student',
+                        studentId: 'test_123',
+                        timestamp: new Date().toISOString(),
+                        isFallback: data.fallback || false
+                    };
+                    
+                    localStorage.setItem('aiGeneratedQuestions', JSON.stringify(testData));
+                    
+                    output.innerHTML = `
+                        <h3>✅ Generation Successful</h3>
+                        <p><strong>Source:</strong> ${data.source}</p>
+                        <p><strong>Questions:</strong> ${data.questions.length}</p>
+                        <p><strong>Fallback:</strong> ${data.fallback}</p>
+                        <h4>Sample Question:</h4>
+                        <pre>${JSON.stringify(data.questions[0], null, 2)}</pre>
+                        <h4>Stored Data:</h4>
+                        <pre>${JSON.stringify(testData, null, 2)}</pre>
+                    `;
+                } else {
+                    output.innerHTML = `<h3>❌ Generation Failed</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+                }
+            } catch (error) {
+                output.innerHTML = `<h3>❌ Error</h3><p>${error.message}</p>`;
+            }
+        }
+        
+        function checkLocalStorage() {
+            const output = document.getElementById('output');
+            const stored = localStorage.getItem('aiGeneratedQuestions');
+            
+            if (stored) {
+                try {
+                    const data = JSON.parse(stored);
+                    output.innerHTML = `
+                        <h3>📦 LocalStorage Data</h3>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } catch (error) {
+                    output.innerHTML = `<h3>❌ Invalid JSON in LocalStorage</h3><p>${error.message}</p>`;
+                }
+            } else {
+                output.innerHTML = `<h3>❌ No Data in LocalStorage</h3>`;
+            }
+        }
+        
+        function clearStorage() {
+            localStorage.removeItem('aiGeneratedQuestions');
+            document.getElementById('output').innerHTML = '<h3>🗑️ Storage Cleared</h3>';
+        }
+    </script>
+</body>
+</html>

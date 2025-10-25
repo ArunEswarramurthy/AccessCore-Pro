@@ -1,0 +1,13 @@
+@echo off
+echo Installing AI in 3 steps...
+
+echo Step 1: Installing Ollama...
+winget install Ollama.Ollama
+
+echo Step 2: Installing AI model...
+ollama pull llama3.2:3b
+
+echo Step 3: Starting service...
+ollama serve
+
+echo ✅ Done! AI ready for unlimited use.
